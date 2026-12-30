@@ -98,8 +98,8 @@ function pose(rig,th,ph,warp){
 const acts=[],stage=X.map(x=>{const g=new T.Group();g.position.x=x;scene.add(g);return g});
 function act(i,m,o){const h=new T.Group();h.add(m);stage[i].add(h);const a={i,h,m,rig:m.rig,x:0,y:0,z:0,ps:1,ds:1,delay:0,how:'pop',far:7,s:[0,0,0],v:[0,0,0],th:[0,0,0],ph:[0,0,0],W:0,w:0,L:0,l:0,t:-1,dx:0,dy:0,bow:0,tilt:0,p:acts.length*1.7,...o};a.px??=a.x;a.py??=a.y;h.position.z=a.z;acts.push(a);return a}
 // 1 the title: gold letters, so the sun behind them is a deeper orange
-// a letter with its dark paper layer: both bend together
-const backed=(m,n)=>{const l=sheet(n,m.h*size[n][1]/size[n.replace('NB','NAME').replace('TB','THE')][1],{mid:true});l.castShadow=false;l.position.z=-.05;m.add(l);wear(m.rig,l);return m};
+// a letter with its dark paper layer: both bend together. Neighbouring layers overlap, so their soft edges must not hide each other
+const backed=(m,n)=>{skin(n)[1].depthWrite=false;const l=sheet(n,m.h*size[n][1]/size[n.replace('NB','NAME').replace('TB','THE')][1],{mid:true});l.castShadow=false;l.position.z=-.05;m.add(l);wear(m.rig,l);return m};
 const discs=[1,2,3,4].map(n=>act(0,sheet('sun'+n,[5.4,4.35,3.35,2.5][n-1],{mid:true,mat:skin('sun'+n,{color:['#cf6a6a','#dc7468','#e88468','#f39a72'][n-1]},'title'+n)}),{y:3.1,py:2.3,ps:.78,z:-9.1+n*.13,how:'rise',far:6,delay:n*.12}));
 {const L=[...Array(9).keys()].map(i=>backed(fig('NAME'+i,1.42,{mid:true,top:true}),'NB'+i)),row=(l,gap,sp)=>{let x=0;const o=l.map(i=>{if(i===4&&sp)x+=sp;const c=x+L[i].w/2;x+=L[i].w+gap;return c});return o.map(c=>c-(x-gap)/2)},wide=row([0,1,2,3,4,5,6,7,8],.05,.55),two=[...row([0,1,2,3],.05),...row([4,5,6,7,8],.05)];
 L.forEach((m,i)=>(m.castShadow=false,act(0,m,{x:wide[i],y:4.02,px:two[i]*.8,py:i<4?5.02:3.84,ps:.8,z:-1.25,how:'drop',far:7,delay:.45+i*.075})));
